@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>So... It's a Yes 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle, #ffdde1, #ee9ca7);
+    overflow-x: hidden;
+}
+
+/* ✨ NEW: dreamy glow background */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(255,255,255,0.4), transparent 60%),
+                radial-gradient(circle at bottom, rgba(255,182,193,0.3), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* INTRO */
+.intro {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ff4d6d, #ffb6c1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    text-align: center;
+    z-index: 9999;
+}
+
+.intro-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid white;
+    margin-bottom: 15px;
+}
+
+.container {
+    display: none;
+    text-align: center;
+    padding: 70px 20px 40px;
+    color: white;
+    animation: floatSoft 6s ease-in-out infinite;
+}
+
+/* TOP BUTTON */
+.home-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* GALLERY */
+.gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.gallery img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 18px;
+    cursor: pointer;
+    border: 3px solid rgba(255,255,255,0.4);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: 0.4s ease;
+}
+
+.gallery img:hover {
+    transform: scale(1.12) rotate(-1deg);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+/* POPUPS */
+.letter-popup,
+.calendar-popup,
+.video-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* ENVELOPE */
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    background: #ff4d6d;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 50%;
+    background: #ff2e63;
+    transform-origin: top;
+    transition: 0.6s ease;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.letter {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    color: black;
+    padding: 20px;
+    transform: translateY(100%);
+    transition: 0.6s ease;
+}
+
+.envelope.open .letter {
+    transform: translateY(0%);
+}
+
+/* 💌 LETTER FIX (READABILITY UPGRADE) */
+#typing {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 15px;
+    line-height: 1.8;
+    letter-spacing: 0.3px;
+    white-space: pre-wrap;
+    text-align: left;
+    padding: 10px 5px;
+}
+
+/* CALENDAR TEXT FIX */
+.calendar-box p {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: justify;
+    letter-spacing: 0.2px;
+}
+
+/* CALENDAR */
+.calendar-box,
+.video-box {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    color: black;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    border-radius: 15px;
+}
+
+/* BUTTONS */
+button {
+    margin: 8px;
+    padding: 10px 18px;
+    border: none;
+    background: #ff4d6d;
+    color: white;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+    background: #ff2e63;
+}
+
+/* HOME ENVELOPE */
+.home-envelope {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.home-box {
+    width: 160px;
+    height: 100px;
+    background: linear-gradient(135deg, #ff4d6d, #ff1e56);
+    border-radius: 14px;
+    animation: heartbeat 1.8s infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+.home-flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 55%;
+    background: #ff2e63;
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+}
+
+.home-envelope p {
+    color: white;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* HEARTS */
+.heart {
+    position: fixed;
+    font-size: 20px;
+    animation: floatUp 3s linear forwards;
+    z-index: 9999;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.05); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes floatSoft {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0px); }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="music.mp3/31ddf382-79ce-44fe-9b5a-3b80aad30e88.mp4">
+</audio>
+
+<div class="intro" id="intro">
+    <img src="myphoto2.jpg/download (7).jpg" class="intro-img">
+    <h1>Hi babyko</h1>
+    <p>I Made Something for You</p>
+    <button onclick="enterSite()">Start</button>
+</div>
+
+<div class="container" id="content">
+    <button class="home-btn" onclick="goHome()">⌂ Home</button>
+
+    <div class="gallery">
+        <img src="myphoto1.jpg/be206633-7e79-4c3c-b7d2-4b443bdd10ea.jpg">
+        <img src="myphoto2.jpg/d82d1b17-00fc-480d-87ef-d6ac7bea1dcf.jpg">
+        <img src="myphoto3.jpg/15214a5f-3540-4858-b17d-a8ab7fb943a9.jpg">
+    </div>
+
+    <button onclick="openVideo()">Watch Video 🎥</button>
+</div>
+
+<div class="letter-popup" id="letterPopup">
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="letter">
+            <h2>💌 Love Letter 💌</h2>
+            <p id="typing"></p>
+            <button onclick="closeLetter()">Close</button>
+        </div>
+    </div>
+</div>
+
+<div class="video-popup" id="videoPopup">
+    <div class="video-box">
+        <video id="myVideo" controls width="100%">
+            <source src="video.mp4/44fd7daf-1937-4335-ad99-0ee6fc23691f.mp4">
+        </video>
+        <button onclick="closeVideo()">Close</button>
+    </div>
+</div>
+
+<div class="home-envelope" onclick="openCalendar(); romanticHomeEffect()">
+    <div class="home-box">
+        <div class="home-flap"></div>
+    </div>
+    <p>Click me </p>
+</div>
+
+<div class="calendar-popup" id="calendarPopup">
+    <div class="calendar-box">
+        <h2>4u</h2>
+        <p>
+Hi Jah, honestly, I don’t even know how to start this properly, so thank you for being patient with me. I know I didn’t give you an answer right away, and I really appreciate that you didn’t rush me or force anything.
+
+While I was thinking, I noticed the little things you do—how you try, how you stay consistent, and how you actually care—and it made me see you differently. Sorry for being avoidant sometimes; I’m trying to change my behavior. I also admit that I get jealous easily, but you always reassure me, and I really appreciate that.
+
+I won’t lie… I got comfortable with you. I started smiling at your messages more than I expected, and I think that’s when I realized I actually like you too.
+I know things won’t always be perfect, and we might have awkward moments or misunderstandings, but I still want to try.
+
+I really love the way you write me letters and how you always compliment me when I’m down. I hope you don’t change, because I genuinely care about you.
+
+So… my answer is yes.
+        </p>
+        <button onclick="closeCalendar()">Close</button>
+    </div>
+</div>
+
+<script>
+const intro = document.getElementById("intro");
+const content = document.getElementById("content");
+const music = document.getElementById("music");
+const letterPopup = document.getElementById("letterPopup");
+const envelope = document.getElementById("envelope");
+const typing = document.getElementById("typing");
+const calendarPopup = document.getElementById("calendarPopup");
+const videoPopup = document.getElementById("videoPopup");
+const myVideo = document.getElementById("myVideo");
+
+const letters = [
+`Thank you for being patient with me 💖
+You make me smile more than you know 💕
+So... my answer is yes 💖`
+];
+
+function enterSite() {
+    intro.style.display = "none";
+    content.style.display = "block";
+    music.play();
+}
+
+function goHome() {
+    content.style.display = "none";
+    intro.style.display = "flex";
+    music.pause();
+}
+
+function openLetter(index) {
+    letterPopup.style.display = "flex";
+    envelope.classList.remove("open");
+    typing.innerHTML = letters[index];
+    setTimeout(() => envelope.classList.add("open"), 300);
+}
+
+function closeLetter() {
+    letterPopup.style.display = "none";
+}
+
+function openCalendar() {
+    calendarPopup.style.display = "flex";
+}
+
+function closeCalendar() {
+    calendarPopup.style.display = "none";
+}
+
+function openVideo() {
+    videoPopup.style.display = "flex";
+    myVideo.play();
+}
+
+function closeVideo() {
+    videoPopup.style.display = "none";
+    myVideo.pause();
+    myVideo.currentTime = 0;
+}
+
+function romanticHomeEffect() {
+    for (let i = 0; i < 10; i++) {
+        setTimeout(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }, i * 100);
+    }
+}
+</script>
+
+</body>
+</html>
